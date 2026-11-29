@@ -120,6 +120,16 @@ body{isolation:isolate}.side-photos{position:fixed;top:0;bottom:0;width:var(--si
 .side-right .side-track{animation-duration:calc(var(--photo-count) * 5s)}
 .side-set{height:auto;grid-template-rows:none;grid-auto-rows:calc(25dvh - 8px);gap:8px;padding:0 5px 8px;box-sizing:border-box}
 @media(max-width:760px){.side-set{grid-auto-rows:calc(25dvh - 5px);gap:5px;padding:0 0 5px}}
+
+/* Full-bleed side photo strips */
+:root{--side-inset:0px;--side-width:clamp(110px,24vw,340px)}
+.side-set{padding:0;gap:0;grid-auto-rows:25dvh}
+.side-set img{border:0}
+@media(max-width:760px){
+  :root{--side-width:25vw;--side-inset:0px;--side-photo-opacity:.18}
+  .side-set{padding:0;gap:0;grid-auto-rows:25dvh}
+  .side-set img{border:0}
+}
 </style>
 </head>
 <body>
@@ -165,12 +175,12 @@ body{isolation:isolate}.side-photos{position:fixed;top:0;bottom:0;width:var(--si
 <h2>Guest attire</h2>
 <p class="copy">We kindly invite our guests to wear elegant tones inspired by white roses and lilies — soft, romantic, and timeless.</p>
 <div class="swatches">
-<div class="swatch"><i style="--shade:#F7E9D0"></i><span>Ivory</span></div>
-<div class="swatch"><i style="--shade:#C98F9D"></i><span>Dusty rose</span></div>
-<div class="swatch"><i style="--shade:#E4C9A1"></i><span>Champagne</span></div>
-<div class="swatch"><i style="--shade:#A4778C"></i><span>Muted mauve</span></div>
-<div class="swatch"><i style="--shade:#8D9B7C"></i><span>Soft sage</span></div>
-<div class="swatch"><i style="--shade:#66795D"></i><span>Deep olive</span></div>
+<div class="swatch"><i style="--shade:#D7BB92"></i><span>Muted sand</span></div>
+<div class="swatch"><i style="--shade:#A7B39C"></i><span>Sage green</span></div>
+<div class="swatch"><i style="--shade:#D5ADAF"></i><span>Dusty rose</span></div>
+<div class="swatch"><i style="--shade:#C5B3A0"></i><span>Muted taupe</span></div>
+<div class="swatch"><i style="--shade:#B4A8C0"></i><span>Muted lavender</span></div>
+<div class="swatch"><i style="--shade:#ACAAA5"></i><span>Soft gray</span></div>
 </div></div></section>
 </main>
 <footer class="closing" id="closing"><div class="wrap reveal"><h2>Gladys &amp; Russell</h2><p class="hashtag">#RussellGladlyFoundForever</p></div></footer>
