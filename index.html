@@ -131,6 +131,27 @@ body{isolation:isolate}.side-photos{position:fixed;top:0;bottom:0;width:var(--si
   .side-set img{border:0}
 }
 .attire{--navy:#69434F;--ink:#49383D;color:#49383D}
+
+/* Dress code and RSVP */
+.dress-code{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:640px;margin:34px auto 0}
+.dress-card{padding:24px 16px;background:#ffffffa6;border:1px solid #C5B3A080;border-radius:4px}
+.dress-card h3{margin:0 0 8px;font-size:27px;font-weight:600;color:var(--navy)}
+.dress-card p{font-size:21px;line-height:1.35}
+.dress-card .dress-note{font-size:18px;margin-top:8px;font-style:italic}
+.rsvp{background:var(--ivory)}
+.rsvp-card{max-width:540px;margin:30px auto 0;padding:30px 20px;border:1px solid #9DAFBE88;outline:1px solid #9DAFBE33;outline-offset:5px;background:#ffffffb3}
+.rsvp-card .copy{margin:0 auto}
+.rsvp-button{display:inline-block;margin:24px 0 0;padding:15px 30px;background:var(--navy);color:white;border:1px solid var(--navy);text-decoration:none;font:600 11px/1.5 'Montserrat',sans-serif;letter-spacing:.12em;text-transform:uppercase;transition:.2s}
+.rsvp-button:hover,.rsvp-button:focus-visible{background:var(--blue);border-color:var(--blue);color:white}
+.rsvp-button[aria-disabled="true"]{opacity:.55;cursor:default;pointer-events:none}
+.rsvp-note{font-size:18px;font-style:italic;margin-top:14px}
+.rsvp-note[hidden]{display:none}
+@media(max-width:600px){.dress-code{grid-template-columns:1fr;gap:12px;max-width:340px}.dress-card{padding:20px 14px}.rsvp-card{padding:24px 14px}}
+
+/* Gift guide */
+.gift-guide{background:linear-gradient(135deg,#EDF3F8,#DEE8F1)}
+.gift-guide .gift-icon{display:block;width:44px;height:44px;margin:0 auto 20px;color:var(--blue);stroke-width:1.3}
+.gift-guide .gift-note{max-width:540px;margin:18px auto 0;font-style:italic;color:var(--navy)}
 </style>
 </head>
 <body>
@@ -173,8 +194,18 @@ body{isolation:isolate}.side-photos{position:fixed;top:0;bottom:0;width:var(--si
 
 
 <section class="attire"><div class="wrap reveal">
-<h2>Guest attire</h2>
+<h2>Dress code</h2>
 <p class="copy">We kindly invite our guests to wear elegant tones inspired by white roses and lilies — soft, romantic, and timeless.</p>
+<div class="dress-code">
+  <div class="dress-card">
+    <h3>Ladies</h3>
+    <p>Mid or ankle-length dresses</p>
+     </div>
+  <div class="dress-card">
+    <h3>Gentlemen</h3>
+    <p>Semi-formal attire</p>
+     </div>
+</div>
 <div class="swatches">
 <div class="swatch"><i style="--shade:#D7BB92"></i><span>Muted sand</span></div>
 <div class="swatch"><i style="--shade:#A7B39C"></i><span>Sage green</span></div>
@@ -183,6 +214,21 @@ body{isolation:isolate}.side-photos{position:fixed;top:0;bottom:0;width:var(--si
 <div class="swatch"><i style="--shade:#B4A8C0"></i><span>Muted lavender</span></div>
 <div class="swatch"><i style="--shade:#ACAAA5"></i><span>Soft gray</span></div>
 </div></div></section>
+<section class="gift-guide" id="gifts"><div class="wrap reveal">
+<svg class="gift-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8H8.5A2.5 2.5 0 1 1 11 5.5L12 8Zm0 0h3.5A2.5 2.5 0 1 0 13 5.5L12 8Z"/></svg>
+<h2>Gift Guide</h2>
+<p class="copy">Your presence, love, and prayers are the greatest gifts we could ask for. Should you wish to bless us with a gift, a monetary gift would be sincerely appreciated as we begin our new life together.</p>
+<p class="gift-note">Please know that gifts are entirely optional. Celebrating this special day with you is more than enough.</p>
+</div></section>
+<section class="rsvp" id="rsvp"><div class="wrap reveal">
+<h2>Kindly RSVP</h2>
+<p class="copy">We would love to celebrate this special day with you!</p>
+<div class="rsvp-card">
+<p class="copy">Kindly let us know whether you will be able to join us as we begin our forever together.</p>
+<a class="rsvp-button" id="rsvp-link" role="link" aria-disabled="true">Confirm your attendance</a>
+<p class="rsvp-note" id="rsvp-note">RSVP details will be available soon. Stay tuned!</p>
+</div>
+</div></section>
 </main>
 <footer class="closing" id="closing"><div class="wrap reveal"><h2>Gladys &amp; Russell</h2><p class="hashtag">#RussellGladlyFoundForever</p></div></footer>
 <script>
@@ -223,6 +269,18 @@ countdownInterval=setInterval(updateCountdown,1000);
 updateCountdown();
 
 
+
+// RSVP: Paste your published Google Forms responder link between the quotes.
+// Leave empty until the form is ready to accept responses.
+const rsvpFormUrl = 'https://forms.gle/6toyTtZmtTCLKVTd6';
+if (rsvpFormUrl.trim()) {
+ const rsvpLink = document.getElementById('rsvp-link');
+ rsvpLink.href = rsvpFormUrl.trim();
+ rsvpLink.target = '_blank';
+ rsvpLink.rel = 'noopener noreferrer';
+ rsvpLink.removeAttribute('aria-disabled');
+ document.getElementById('rsvp-note').hidden = true;
+}
 </script>
 </body>
 </html>
